@@ -20,6 +20,11 @@ class AnalyticsScreenCatalog {
   static const activityCreated = 'ActivityCreated';
   static const activityDetail = 'ActivityDetail';
 
+  static const activityReminders = 'ActivityReminders';
+  static const activityComparison = 'ActivityComparison';
+  static const myJoinedActivities = 'MyJoinedActivities';
+  static const activityReminder = 'activityReminder';
+  
   static const List<String> dashboardTabs = [
     home,
     friendAvailability,
@@ -36,6 +41,9 @@ class AnalyticsScreenCatalog {
     AppRoutes.activityPlace: activityPlace,
     AppRoutes.activityCreated: activityCreated,
     AppRoutes.activityDetail: activityDetail,
+    AppRoutes.activityReminders: activityReminders,
+    AppRoutes.activityComparison: activityComparison,
+    AppRoutes.myJoinedActivities: myJoinedActivities,
   };
 
   static String? screenForRoute(String? routeName) {

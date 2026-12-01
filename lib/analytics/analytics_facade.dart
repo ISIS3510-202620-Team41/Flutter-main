@@ -119,7 +119,24 @@ class AnalyticsFacade {
     final appVersion = _env('APP_VERSION') ?? '1.0.0';
     event['appVersion'] = appVersion;
 
+    if (kDebugMode && eventType == 'feature_used') {
+      debugPrint(
+        '[BQ8][CREATE] '
+        'eventId=${event['eventId']} '
+        'feature=${event['feature']} '
+        'action=${event['action']} '
+        'screen=${event['screen']} '
+        'userId=$_userId',
+      );
+    }
     await _eventQueue.enqueueEvent(event);
+
+    if (kDebugMode && eventType == 'feature_used') {
+      debugPrint(
+        '[BQ8][QUEUE] Event enqueued successfully: '
+        '${event['eventId']}',
+      );
+    }
   }
 
   Future<void> recordCrash({String? component, required Object error}) async {
@@ -136,6 +153,14 @@ class AnalyticsFacade {
     final userId = _userId;
 
     if (_isFlushing || !_isInitialized || userId == null) {
+      if (kDebugMode) {
+        debugPrint(
+          '[BQ8][FLUSH-SKIP] '
+          'isFlushing=$_isFlushing '
+          'isInitialized=$_isInitialized '
+          'hasUserId=${userId != null}',
+        );
+      }
       return;
     }
 
@@ -145,11 +170,36 @@ class AnalyticsFacade {
       final events = await _eventQueue.readBatch(limit: 200);
 
       if (events.isEmpty) return;
+  
+      final featureEvents = events
+          .where((event) => event['eventType'] == 'feature_used')
+          .toList();
+
+      if (kDebugMode) {
+        debugPrint(
+          '[BQ8][FLUSH] '
+          'totalEvents=${events.length} '
+          'featureEvents=${featureEvents.length}',
+        );
+
+        for (final event in featureEvents) {
+          debugPrint(
+            '[BQ8][FLUSH-EVENT] '
+            'eventId=${event['eventId']} '
+            'feature=${event['feature']} '
+            'action=${event['action']}',
+          );
+        }
+      }
 
       final result = await _ingestionService.sendBatch(
         events: events,
         userId: userId,
       );
+
+      if (kDebugMode) {
+        debugPrint('[BQ8][FLUSH-RESULT] result=$result');
+      }
 
       if (result == AnalyticsIngestionResult.accepted ||
           result == AnalyticsIngestionResult.discarded) {

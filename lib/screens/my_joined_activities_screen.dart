@@ -6,6 +6,9 @@ import '../models/joined_activity_record.dart';
 import '../navigation/app_routes.dart';
 import '../theme/app_theme.dart';
 import '../viewmodels/joined_activities_view_model.dart';
+import '../analytics/analytics_facade.dart';
+import '../analytics/analytics_feature_catalog.dart';
+import '../analytics/analytics_screen_catalog.dart';
 
 class MyJoinedActivitiesScreen extends StatefulWidget {
   const MyJoinedActivitiesScreen({super.key});
@@ -25,6 +28,17 @@ class _MyJoinedActivitiesScreenState extends State<MyJoinedActivitiesScreen> {
   void dispose() {
     _viewModel.dispose();
     super.dispose();
+  }
+
+  @override
+  void initState() {
+    super.initState();
+
+    AnalyticsFacade.instance.trackFeatureUsed(
+      feature: AnalyticsFeatureCatalog.viewJoinedActivities,
+      action: AnalyticsFeatureCatalog.viewJoinedActivitiesAction,
+      screen: AnalyticsScreenCatalog.myJoinedActivities
+    );
   }
 
   Future<void> _openActivity(JoinedActivityRecord enrollment) async {

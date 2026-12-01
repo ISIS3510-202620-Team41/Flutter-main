@@ -5,12 +5,34 @@ class AnalyticsFeatureCatalog {
   static const activityRecommendations = 'activity_recommendations';
   static const friendAvailability = 'friend_availability';
   static const activityJoining = 'activity_joining';
+  static const createActivity = 'create_activity';
+
+  static const openComparison = 'open_comparison';
+  static const compareActivities = 'compare_activities';
+
+  static const viewJoinedActivities = 'view_joined_activities';
+
+  static const activityDetail = 'activity_detail';
+
+  static const viewActivityReminders = 'activity_reminders';
+  static const activityCreation = 'activity_creation';
 
   // Acciones dentro de las features
   static const loadRecommendationsAction = 'load_recommendations';
   static const selectRecommendationAction = 'select_recommendation';
   static const viewAvailabilityAction = 'view_availability';
   static const joinRecommendedActivityAction ='join_recommended_activity';
+
+  static const createActivityAction = 'create_activity';
+  static const openComparisonAction = 'open_activity_comparison';
+  static const compareActivitiesAction = 'compare_activities';
+
+  static const viewJoinedActivitiesAction = 'view_joined_activities';
+
+  static const openActivityDetailAction = 'open_activity_detail';
+
+  static const viewActivityRemindersAction = 'view_activity_reminders';
+  static const updateActivityReminderAction = 'update_activity_reminder';
 
   // Screens donde las features se cargan
   static const activityRecommendationsScreen =
@@ -19,4 +41,12 @@ class AnalyticsFeatureCatalog {
       AnalyticsScreenCatalog.friendAvailability;
   static const activityJoiningScreen =
       AnalyticsScreenCatalog.home;
+  static const createActivityScreen =
+      AnalyticsScreenCatalog.activityCreate;
+  static const compareActivitiesScreen =
+      AnalyticsScreenCatalog.activityType;
+  static const viewJoinedActivitiesScreen =
+      AnalyticsScreenCatalog.myJoinedActivities;
+  static const viewActivityRemindersScreen =
+      AnalyticsScreenCatalog.activityReminders;
 }

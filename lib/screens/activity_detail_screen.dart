@@ -6,6 +6,9 @@ import '../theme/app_theme.dart';
 import '../widgets/info_chip.dart';
 import '../widgets/map_preview.dart';
 import '../viewmodels/activity_view_model.dart';
+import '../analytics/analytics_facade.dart';
+import '../analytics/analytics_feature_catalog.dart';
+import '../analytics/analytics_screen_catalog.dart';
 
 class ActivityDetailScreen extends StatefulWidget {
   const ActivityDetailScreen({
@@ -27,6 +30,12 @@ class _ActivityDetailScreenState
   @override
   void initState() {
     super.initState();
+
+    AnalyticsFacade.instance.trackFeatureUsed(
+      feature: AnalyticsFeatureCatalog.activityDetail,
+      action: AnalyticsFeatureCatalog.openActivityDetailAction,
+      screen: AnalyticsScreenCatalog.activityDetail,
+    );
 
     _viewModel = ActivityDetailViewModel()
       ..load(widget.activityId);

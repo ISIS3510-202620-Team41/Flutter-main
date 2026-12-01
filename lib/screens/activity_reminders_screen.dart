@@ -1,8 +1,10 @@
-
 import 'package:flutter/material.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import '../services/notification_service.dart';
 import '../theme/app_theme.dart';
+import '../analytics/analytics_facade.dart';
+import '../analytics/analytics_feature_catalog.dart';
+import '../analytics/analytics_screen_catalog.dart';
 
 class ActivityRemindersScreen extends StatefulWidget {
   const ActivityRemindersScreen({super.key});
@@ -23,6 +25,11 @@ class _ActivityRemindersScreenState
   @override
   void initState() {
     super.initState();
+    AnalyticsFacade.instance.trackFeatureUsed(
+      feature: AnalyticsFeatureCatalog.viewActivityReminders,
+      action: AnalyticsFeatureCatalog.viewActivityRemindersAction,
+      screen: AnalyticsScreenCatalog.dashboardTabs[3],
+    );
     _loadPreferences();
   }
 

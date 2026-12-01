@@ -7,6 +7,9 @@ import '../models/activity_record.dart';
 import '../services/location_service.dart';
 import '../theme/app_theme.dart';
 import '../viewmodels/activity_comparison_view_model.dart';
+import '../analytics/analytics_facade.dart';
+import '../analytics/analytics_feature_catalog.dart';
+import '../analytics/analytics_screen_catalog.dart';
 
 class ActivityComparisonScreen extends StatefulWidget {
   const ActivityComparisonScreen({super.key});
@@ -32,6 +35,16 @@ class _ActivityComparisonScreenState extends State<ActivityComparisonScreen> {
     _viewModel.dispose();
     super.dispose();
   }
+  @override
+  void initState() {
+    super.initState();
+
+    AnalyticsFacade.instance.trackFeatureUsed(
+      feature: AnalyticsFeatureCatalog.openComparison,
+      action: AnalyticsFeatureCatalog.openComparisonAction,
+      screen: AnalyticsScreenCatalog.activityComparison,
+    );
+  }
 
   Future<void> _openPicker() async {
     final selected = await showModalBottomSheet<List<String>>(
@@ -48,6 +61,13 @@ class _ActivityComparisonScreenState extends State<ActivityComparisonScreen> {
     await _viewModel.setSelectedActivityIds(selected);
     if (_activeDifferenceIndex >= _viewModel.selectedActivities.length) {
       _activeDifferenceIndex = 0;
+      if (selected.length >= 2) {
+        AnalyticsFacade.instance.trackFeatureUsed(
+          feature: AnalyticsFeatureCatalog.compareActivities,
+          action: AnalyticsFeatureCatalog.compareActivitiesAction,
+          screen: AnalyticsScreenCatalog.activityComparison,
+        );
+      }
       if (_comparisonPageController.hasClients) {
         _comparisonPageController.jumpToPage(0);
       }

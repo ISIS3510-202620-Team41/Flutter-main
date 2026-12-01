@@ -283,7 +283,10 @@ class HomeViewModel extends ChangeNotifier {
         action: AnalyticsFeatureCatalog.loadRecommendationsAction,
         screen: AnalyticsFeatureCatalog.activityRecommendationsScreen,
       );
-    } catch (_) {}
+    } catch (error, stackTrace) {
+    debugPrint('[BQ8][HOME] Error tracking recommendations: $error');
+    debugPrintStack(stackTrace: stackTrace);
+    }
   }
 
   Future<bool> choose(Activity activity) async {
@@ -313,7 +316,10 @@ class HomeViewModel extends ChangeNotifier {
           action: AnalyticsFeatureCatalog.selectRecommendationAction,
           screen: AnalyticsFeatureCatalog.activityRecommendationsScreen,
         );
-      } catch (_) {}
+      } catch (error, stackTrace) {
+          debugPrint('[BQ8][HOME] Error tracking select recommendation: $error');
+          debugPrintStack(stackTrace: stackTrace);
+        }
 
       // En caso de no conexion
       if (_connectivityService.isOnline == false) {
@@ -347,7 +353,10 @@ class HomeViewModel extends ChangeNotifier {
           action: AnalyticsFeatureCatalog.joinRecommendedActivityAction,
           screen: AnalyticsFeatureCatalog.activityJoiningScreen,
         );
-      } catch (_) {}
+      } catch (error, stackTrace) {
+          debugPrint('[BQ8][HOME] Error tracking join recommendation activity: $error');
+          debugPrintStack(stackTrace: stackTrace);
+        }
 
       recommendations = recommendations.where((a) => a.id != id).toList();
 

@@ -61,16 +61,28 @@ class HttpAnalyticsIngestionService implements AnalyticsIngestionService {
           
       int statusCode = response.statusCode;
 
+      if (kDebugMode) {
+        debugPrint(
+          '[BQ8][HTTP] '
+          'url=$_baseUrl/events/batch '
+          'status=$statusCode '
+          'response=${response.body}',
+        );
+      }
+
       if (statusCode == 201) {
         return AnalyticsIngestionResult.accepted;
       }
 
       if (statusCode == 401 ||
           statusCode == 422) {
-        debugPrint(
-          'Analytics batch discarded with HTTP '
-          '$statusCode.',
-        );
+        if (kDebugMode) {
+          debugPrint(
+            '[BQ8][HTTP-REJECTED] '
+            'status=$statusCode '
+            'body=${response.body}',
+          );
+        }
 
         return AnalyticsIngestionResult.discarded;
       }

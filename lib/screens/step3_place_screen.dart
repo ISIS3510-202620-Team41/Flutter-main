@@ -4,6 +4,9 @@ import '../widgets/step_header.dart';
 import 'activity_created_screen.dart';
 import '../viewmodels/friends_view_model.dart';
 import '../navigation/app_routes.dart';
+import '../analytics/analytics_facade.dart';
+import '../analytics/analytics_feature_catalog.dart';
+import '../analytics/analytics_screen_catalog.dart';
 
 class Step3PlaceScreen extends StatefulWidget {
   const Step3PlaceScreen({super.key, required this.viewModel});
@@ -42,6 +45,13 @@ class _Step3PlaceScreenState extends State<Step3PlaceScreen> {
   Future<void> confirm() async {
     final ok = await _viewModel.submit();
     if (!ok || !mounted) return;
+
+    await AnalyticsFacade.instance.trackFeatureUsed(
+      feature: AnalyticsFeatureCatalog.activityCreation,
+      action: AnalyticsFeatureCatalog.createActivityAction,
+      screen: AnalyticsScreenCatalog.activityCreated,
+    );
+    
     Navigator.pushAndRemoveUntil(
       context,
       MaterialPageRoute<void>(
