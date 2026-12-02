@@ -5,6 +5,9 @@ import '../widgets/step_header.dart';
 import 'step2_type_screen.dart';
 import '../viewmodels/friends_view_model.dart';
 import '../navigation/app_routes.dart';
+import '../analytics/analytics_facade.dart';
+import '../analytics/analytics_feature_catalog.dart';
+import '../analytics/analytics_screen_catalog.dart';
 
 class Step1InviteScreen extends StatefulWidget {
   const Step1InviteScreen({
@@ -27,6 +30,11 @@ class _Step1InviteScreenState extends State<Step1InviteScreen> {
   @override
   void initState() {
     super.initState();
+    AnalyticsFacade.instance.trackFeatureUsed(
+      feature: AnalyticsFeatureCatalog.activityCreation,
+      action: AnalyticsFeatureCatalog.openActivityCreationAction,
+      screen: AnalyticsScreenCatalog.activityCreate,
+    );
     _viewModel =
         ActivityCreationViewModel(
           source: widget.source,

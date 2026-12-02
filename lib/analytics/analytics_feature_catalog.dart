@@ -7,15 +7,18 @@ class AnalyticsFeatureCatalog {
   static const activityJoining = 'activity_joining';
   static const createActivity = 'create_activity';
 
-  static const openComparison = 'open_comparison';
-  static const compareActivities = 'compare_activities';
+  static const activityComparison = 'activity_comparison';
+  static const openComparison = activityComparison;
+  static const compareActivities = activityComparison;
 
-  static const viewJoinedActivities = 'view_joined_activities';
+  static const viewJoinedActivities = 'joined_activities';
 
   static const activityDetail = 'activity_detail';
 
-  static const viewActivityReminders = 'activity_reminders';
+  static const viewActivityReminders = 'activity_reminder';
   static const activityCreation = 'activity_creation';
+  static const calendarSync = 'calendar_sync';
+  static const profileAvatar = 'profile_avatar';
 
   // Acciones dentro de las features
   static const loadRecommendationsAction = 'load_recommendations';
@@ -33,6 +36,11 @@ class AnalyticsFeatureCatalog {
 
   static const viewActivityRemindersAction = 'view_activity_reminders';
   static const updateActivityReminderAction = 'update_activity_reminder';
+  static const openActivityCreationAction = 'open_activity_creation';
+  static const connectCalendarAction = 'connect_google_calendar';
+  static const refreshCalendarAction = 'refresh_google_calendar';
+  static const takeAvatarPhotoAction = 'take_avatar_photo';
+  static const selectAvatarFromGalleryAction = 'select_avatar_from_gallery';
 
   // Screens donde las features se cargan
   static const activityRecommendationsScreen =

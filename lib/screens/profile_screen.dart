@@ -16,6 +16,9 @@ import '../viewmodels/profile_view_model.dart';
 import 'edit_profile_sheet.dart';
 import '../services/photo_storage_service.dart';
 import '../utils/media_url.dart';
+import '../analytics/analytics_facade.dart';
+import '../analytics/analytics_feature_catalog.dart';
+import '../analytics/analytics_screen_catalog.dart';
 
 class ProfileScreen extends StatefulWidget {
   const ProfileScreen({super.key});
@@ -153,6 +156,19 @@ class _ProfileScreenState extends State<ProfileScreen> {
 
     try {
       await _profileViewModel.queueAvatarUpload(savedPath);
+      if (source == ImageSource.camera) {
+        AnalyticsFacade.instance.trackFeatureUsed(
+          feature: AnalyticsFeatureCatalog.profileAvatar,
+          action: AnalyticsFeatureCatalog.takeAvatarPhotoAction,
+          screen: AnalyticsScreenCatalog.profile,
+        );
+      } else if (source == ImageSource.gallery) {
+        AnalyticsFacade.instance.trackFeatureUsed(
+          feature: AnalyticsFeatureCatalog.profileAvatar,
+          action: AnalyticsFeatureCatalog.selectAvatarFromGalleryAction,
+          screen: AnalyticsScreenCatalog.profile,
+        );
+      }
       return savedPath;
     } on ProfileException {
       rethrow;
@@ -351,6 +367,11 @@ class _ProfileScreenState extends State<ProfileScreen> {
       debugPrint('[CALENDAR][4] Código recibido; enviando al backend');
 
       final result = await _scheduleService.syncGoogle(authCode: authCode);
+      AnalyticsFacade.instance.trackFeatureUsed(
+        feature: AnalyticsFeatureCatalog.calendarSync,
+        action: AnalyticsFeatureCatalog.connectCalendarAction,
+        screen: AnalyticsScreenCatalog.profile,
+      );
 
       debugPrint('[CALENDAR][5] Sincronización aceptada por el backend');
       debugPrint(
@@ -461,6 +482,11 @@ class _ProfileScreenState extends State<ProfileScreen> {
 
       final result = await _scheduleService
           .refreshGoogle(); //Mira si hay cambios nuevos que actualizar
+      AnalyticsFacade.instance.trackFeatureUsed(
+        feature: AnalyticsFeatureCatalog.calendarSync,
+        action: AnalyticsFeatureCatalog.refreshCalendarAction,
+        screen: AnalyticsScreenCatalog.profile,
+      );
 
       debugPrint('[CALENDAR][REFRESH][3] Actualización exitosa');
       debugPrint('[CALENDAR][REFRESH][3] Resultado: $result');

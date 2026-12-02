@@ -61,16 +61,16 @@ class _ActivityComparisonScreenState extends State<ActivityComparisonScreen> {
     await _viewModel.setSelectedActivityIds(selected);
     if (_activeDifferenceIndex >= _viewModel.selectedActivities.length) {
       _activeDifferenceIndex = 0;
-      if (selected.length >= 2) {
-        AnalyticsFacade.instance.trackFeatureUsed(
-          feature: AnalyticsFeatureCatalog.compareActivities,
-          action: AnalyticsFeatureCatalog.compareActivitiesAction,
-          screen: AnalyticsScreenCatalog.activityComparison,
-        );
-      }
       if (_comparisonPageController.hasClients) {
         _comparisonPageController.jumpToPage(0);
       }
+    }
+    if (selected.length >= 2) {
+      AnalyticsFacade.instance.trackFeatureUsed(
+        feature: AnalyticsFeatureCatalog.activityComparison,
+        action: AnalyticsFeatureCatalog.compareActivitiesAction,
+        screen: AnalyticsScreenCatalog.activityComparison,
+      );
     }
   }
 

@@ -28,7 +28,7 @@ class _ActivityRemindersScreenState
     AnalyticsFacade.instance.trackFeatureUsed(
       feature: AnalyticsFeatureCatalog.viewActivityReminders,
       action: AnalyticsFeatureCatalog.viewActivityRemindersAction,
-      screen: AnalyticsScreenCatalog.dashboardTabs[3],
+      screen: AnalyticsScreenCatalog.activityReminders,
     );
     _loadPreferences();
   }
@@ -66,6 +66,11 @@ class _ActivityRemindersScreenState
 
     try {
       await _savePreference(key, value);
+      AnalyticsFacade.instance.trackFeatureUsed(
+        feature: AnalyticsFeatureCatalog.viewActivityReminders,
+        action: AnalyticsFeatureCatalog.updateActivityReminderAction,
+        screen: AnalyticsScreenCatalog.activityReminders,
+      );
       await NotificationService.instance.syncCurrentUserPlans();
     } catch (_) {
       if (!mounted) return;
