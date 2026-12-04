@@ -1,6 +1,7 @@
 import 'package:flutter/foundation.dart';
 import 'package:uuid/uuid.dart';
 
+import '../data/meeting_places.dart';
 import '../models/activity.dart';
 import '../models/plan_creation_context.dart';
 import '../services/friends_service.dart';
@@ -64,7 +65,6 @@ class ActivityCreationViewModel extends ChangeNotifier {
     this.freeTimeMinutes,
     ActivityRepository? repository,
     FriendsService? friendsService,
-    ActivityService? activityService,
     LocationService? locationService,
     DateTime Function()? now,
     this.source,
@@ -73,13 +73,11 @@ class ActivityCreationViewModel extends ChangeNotifier {
            .toList(),
        _repository = repository ?? ActivityRepository(),
        _friendsService = friendsService ?? FriendsService(),
-       _activityService = activityService ?? ActivityService(),
        _locationService = locationService ?? LocationService(),
        _now = now ?? DateTime.now;
 
   final ActivityRepository _repository;
   final FriendsService _friendsService;
-  final ActivityService _activityService;
   final LocationService _locationService;
   final DateTime Function() _now;
   final String? source;
@@ -127,7 +125,7 @@ class ActivityCreationViewModel extends ChangeNotifier {
     }
   }
 
-  // ---------- Step 3: lugares reales (cerca de ti) ----------
+  // ---------- Step 3: catálogo estático de lugares ----------
   List<PlaceOption> _places = const [];
   bool isLoadingPlaces = true;
   String? placesError;
@@ -153,18 +151,13 @@ class ActivityCreationViewModel extends ChangeNotifier {
     try {
       final result = await _locationService.current();
       final where = result.location;
-      if (where == null) {
-        placesError = 'Turn on your location to see nearby places.';
-      } else {
-        _places = await _activityService.getNearbyPlaces(
-          lat: where.lat,
-          lon: where.lon,
-        );
-      }
-    } on ActivityException catch (error) {
-      placesError = error.message;
+      _places = meetingPlacesForLocation(
+        latitude: where?.lat,
+        longitude: where?.lon,
+      );
     } catch (_) {
-      placesError = 'We could not load nearby places.';
+      _places = meetingPlacesForLocation(latitude: null, longitude: null);
+      placesError = 'We could not determine your location.';
     } finally {
       isLoadingPlaces = false;
       notifyListeners();

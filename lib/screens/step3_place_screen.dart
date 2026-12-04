@@ -85,6 +85,7 @@ class _Step3PlaceScreenState extends State<Step3PlaceScreen> {
                   children: [
                     Expanded(
                       child: TextField(
+                        onChanged: _viewModel.setPlaceQuery,
                         style: const TextStyle(fontSize: 13),
                         decoration: InputDecoration(
                           hintText: 'Registra el lugar',

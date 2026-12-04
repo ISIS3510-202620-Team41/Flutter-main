@@ -3,7 +3,6 @@ import 'package:llamalla/models/activity.dart';
 import 'package:llamalla/models/activity_draft.dart';
 import 'package:llamalla/models/plan_creation_context.dart';
 import 'package:llamalla/repositories/activity_repository.dart';
-import 'package:llamalla/services/activity_service.dart';
 import 'package:llamalla/services/friends_service.dart';
 import 'package:llamalla/services/location_service.dart';
 import 'package:llamalla/viewmodels/friends_view_model.dart';
@@ -67,7 +66,6 @@ void main() {
       final viewModel = ActivityCreationViewModel(
         repository: repository,
         friendsService: _FakeFriendsService(),
-        activityService: ActivityService(),
         locationService: LocationService(),
         freeTimeMinutes: 45,
         now: () => DateTime.utc(2026, 11, 27, 10),
@@ -116,7 +114,6 @@ void main() {
     final viewModel = ActivityCreationViewModel(
       repository: repository,
       friendsService: _FakeFriendsService(),
-      activityService: ActivityService(),
       locationService: LocationService(),
       now: () => DateTime.utc(2026, 11, 27, 10),
     );
@@ -172,7 +169,6 @@ void main() {
     final viewModel = ActivityCreationViewModel(
       repository: repository,
       friendsService: duplicateNames,
-      activityService: ActivityService(),
       locationService: LocationService(),
       freeTimeMinutes: 45,
       now: () => DateTime.utc(2026, 11, 27, 10),
