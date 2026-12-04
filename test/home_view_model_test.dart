@@ -127,14 +127,14 @@ class _ActivityService extends ActivityService {
   Future<List<Activity>> getCachedActivities({
     double? lat,
     double? lon,
-    double radiusKm = 5,
+    double radiusKm = 50,
   }) async => cachedActivities;
 
   @override
   Future<RecommendationBatch> getRecommendations({
     required double lat,
     required double lon,
-    double radiusKm = 5,
+    double radiusKm = 50,
     String timezone = 'America/Bogota',
     String networkQuality = 'unknown',
     bool calculateDistanceLocally = true,
